@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>朋友发了我一段妙妙提示词，效果不同凡响</title>
+<meta name="description" content="一定得分享给大家。">
+<meta name="theme-color" content="#1b100a">
+<link rel="icon" href="data:,">
+<meta property="og:type" content="website">
+<meta property="og:title" content="朋友发了我一段妙妙提示词，效果不同凡响">
+<meta property="og:description" content="一定得分享给大家。">
+<meta property="og:image" content="https://schemingboy.github.io/ai-dazi/share-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://schemingboy.github.io/ai-dazi/">
+<meta name="twitter:card" content="summary_large_image">
+<meta itemprop="name" content="朋友发了我一段妙妙提示词，效果不同凡响">
+<meta itemprop="description" content="一定得分享给大家。">
+<meta itemprop="image" content="https://schemingboy.github.io/ai-dazi/share-square.jpg">
+<style>
+@font-face{font-family:"VibeHand";src:url(img/hand.woff2) format("woff2");font-display:swap}
+/* Clawd：纪念墙上溜达的像素小橘蟹（js/clawd.js）。
+   整层放在文档坐标里（跟着页面滚），在碑上面、顶栏和前层飘花下面；只有它身上那一块能点。 */
+
+.clawd {
+  position: absolute; left: 0; top: 0; width: 0; height: 0;
+  z-index: 12; pointer-events: none;
+}
+.clawd[hidden], html.night-on .clawd { display: none; }
+
+.clawd-cv {
+  position: absolute; left: 0; top: 0;
+  pointer-events: none;
+  image-rendering: pixelated;
+  will-change: transform;
+}
+
+.clawd-hit {
+  position: absolute; left: 0; top: 0;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: 30%;
+}
+.clawd.is-held .clawd-hit { cursor: grabbing; }
+html.clawd-dragging, html.clawd-dragging * { cursor: grabbing !important; -webkit-user-select: none !important; user-select: none !important; }
+
+/* 一次性的小粒子：位置用 left/top，动画只动 transform 和透明度 */
+.clawd-p { position: absolute; left: 0; top: 0; display: block; pointer-events: none; will-change: transform, opacity; }
+.clawd-dust { width: 3px; height: 3px; margin: -1.5px; background: rgba(206, 194, 174, .85); }
+.clawd-puff {
+  width: 12px; height: 12px; margin: -6px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(232, 222, 204, .5), rgba(232, 222, 204, 0));
+}
+.clawd-breath {
+  width: 20px; height: 20px; margin: -10px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 250, 240, .42), rgba(255, 250, 240, 0));
+}
+.clawd-spark {
+  width: 16px; height: 16px; margin: -8px;
+  background: #fff4da;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  filter: drop-shadow(0 0 4px rgba(255, 214, 150, .9));
+}
+.clawd-sweat {
+  width: 5px; height: 7px; margin: -3.5px -2.5px;
+  background: #a9d8ff;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+}
+.clawd-z { margin: -8px -4px; font: 700 13px/1 var(--mono, ui-monospace, monospace); color: rgba(255, 243, 214, .85); }
+.clawd-rag {
+  width: 12px; height: 9px; margin: -4.5px -6px;
+  background: linear-gradient(180deg, #f1e9da 0 60%, #c6b89f 60% 72%, #f1e9da 72%);
+}
+
+/* 擦过的地方在碑面里亮一块，慢慢退掉 */
+.stone-face > .clawd-gleam {
+  position: absolute; z-index: 2; pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 248, 232, .2), rgba(255, 248, 232, .07) 62%, rgba(255, 248, 232, 0));
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+
+/* 擦完：一道光从碑面扫过去（Ultra 碑本来就有流光，这里临时换成扫一次） */
+.stone.clawd-shine .stone-face > .stone-sheen {
+  display: block;
+  background-image: linear-gradient(135deg, transparent 40%, rgba(255, 252, 240, .26) 50%, transparent 60%);
+  animation: clawd-shine 1.5s ease-in-out 1 both;
+}
+@keyframes clawd-shine {
+  from { background-position: 100% 100%; }
+  to { background-position: 0% 0%; }
+}
+
+/* 年度页面：裁掉伸出屏幕的部分 */
+.clawd-fence { position: absolute; inset: 0; overflow: clip; pointer-events: none; z-index: 12; }
+
+:root{--ink:#3a2818;--paper:#f5ead3;--cream:#f8ecd2;--wax:#a3271f;--brass:#e9b650;--hand:"VibeHand","LXGW WenKai","STKaiti","Kaiti SC","KaiTi",serif;--sans:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;--pop:cubic-bezier(.34,1.45,.5,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#1b100a;overflow-x:clip}
+/* 灯光跟着整页走、上下都渐变到同一层暗，不按屏高切 */
+body{position:relative;color:var(--cream);font:16px/1.65 var(--sans);overflow-x:clip;-webkit-tap-highlight-color:transparent;background:#2c1a0f repeat}
+body:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(560px 620px at 50% 320px,rgba(255,196,110,.2),rgba(255,170,80,.06) 55%,rgba(255,170,80,0)),linear-gradient(rgba(10,5,2,.34),rgba(10,5,2,.3) 420px,rgba(10,5,2,.42) 1100px)}
+main{position:relative;display:flex;flex-direction:column;justify-content:center;max-width:780px;min-height:100vh;min-height:100svh;margin:0 auto;padding:12px 12px 14px}
+h1{position:relative;z-index:20;flex:none;font-family:var(--hand);font-weight:400;font-size:min(calc((100vw - 24px) / 13.1),36px);line-height:1.34;text-align:center;text-shadow:0 2px 12px #000a}
+h1 span{display:block;white-space:nowrap}
+@media (min-width:900px){h1 span{display:inline}h1 span:last-child{display:block}}
+/* 场景吃掉标题和按钮之外的所有高度，搭子按它的高度缩放，一屏放得下 */
+.stage{flex:1 1 0;min-height:216px;max-height:450px;width:100%;max-width:520px;margin:4px auto 8px;container-type:size;display:flex}
+.scene.clawd-floor{pointer-events:auto;position:relative;width:100%;height:100%;--h:clamp(72px,16vh,146px);--lift:34px}
+@supports (height:1cqh){.scene.clawd-floor{--h:min(34cqh,29cqw,158px);--lift:min(11cqh,44px)}}
+.phone{position:absolute;left:50%;top:2%;width:40%;max-width:190px;min-width:120px;height:calc(98% - var(--lift) - 14%);transform:translateX(-50%);z-index:2;border:0;padding:7px;border-radius:28px;background:linear-gradient(150deg,#4a3c32,#15100d 40%);box-shadow:0 22px 34px #000b,0 0 0 1px #0006;cursor:pointer}
+.screen{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;height:100%;border-radius:22px;background:radial-gradient(circle at 50% 42%,#94602f,#2c170b 80%);color:var(--cream);font:14px var(--hand)}
+.env{display:block;width:112%;max-width:none;height:auto;flex:none;filter:drop-shadow(0 10px 10px #000a)}
+.who{position:absolute;bottom:calc(var(--b) + var(--lift));left:var(--x);z-index:var(--z);width:calc(var(--h) * var(--r) * var(--s,1));height:calc(var(--h) * var(--s,1));margin-left:calc(var(--h) * var(--r) * var(--s,1) / -2);border:0;background:none;cursor:pointer;transform-origin:50% 100%;transition:transform .35s var(--pop)}
+.who.down{transform:translateX(var(--shift)) rotate(var(--lean))}
+.keyes{transition:transform .25s}.who.down .keyes{transform:translateY(34px)}
+.who i,.who svg{display:block;width:100%;height:100%;background:no-repeat 0 0/auto 100%;animation:breathe 3.2s ease-in-out infinite;animation-delay:var(--d);transform-origin:50% 100%}
+.who:after{content:"";position:absolute;left:18%;right:18%;bottom:-4px;height:10px;border-radius:50%;background:#0007;filter:blur(4px);z-index:-1}
+.who.hop{animation:hop .62s var(--pop)}
+.say{position:absolute;left:50%;bottom:102%;transform:translateX(-50%);white-space:nowrap;background:var(--paper);color:var(--ink);border-radius:13px;padding:3px 11px;font:15px var(--hand);box-shadow:0 6px 14px #0009;pointer-events:none}
+/* 靠边的几位，气泡往里开 */
+.who[style*="--x:1"] .say{left:0;transform:none}
+.who[style*="--x:8"] .say,.who[style*="--x:9"] .say{left:auto;right:0;transform:none}
+@keyframes breathe{50%{transform:scale(1.015,.975)}}
+@keyframes hop{30%{transform:translateY(-22px) scale(.97,1.04)}65%{transform:translateY(0) scale(1.06,.93)}}
+.btn{position:relative;z-index:20;flex:none;align-self:center;display:inline-block;margin-top:12px;min-height:52px;padding:12px 30px;border:0;border-radius:999px;background:var(--cream);color:var(--ink);font:20px var(--hand);text-decoration:none;text-align:center;cursor:pointer;box-shadow:0 5px 0 #a88b5c,0 10px 22px #0007}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #a88b5c,0 4px 10px #0007}
+.prompt{position:relative;z-index:20;flex:none;width:100%;max-width:600px;margin:0 auto;background:var(--paper);color:var(--ink);border-radius:8px;padding:10px 14px;font:14px/1.7 var(--sans);text-align:left;box-shadow:0 10px 24px #0008;-webkit-user-select:all;user-select:all;-webkit-touch-callout:default;word-break:break-word}
+.how{position:relative;z-index:20;flex:none;margin:0 0 8px;font:min(5.2vw,22px)/1.3 var(--hand);text-align:center;color:var(--brass);text-shadow:0 2px 10px #000a}
+.note{position:relative;z-index:20;flex:none;max-width:30em;margin:12px auto 0;font-size:13px;line-height:1.55;text-align:center;text-wrap:balance;opacity:.8}
+.clawd{z-index:12}
+@media (prefers-reduced-motion:reduce){.who i,.who svg,.who.hop{animation:none}}
+</style>
+</head>
+<body>
+<!-- 微信的链接卡片常取页面里第一张够大的图 -->
+<img src="share-square.jpg" alt="" width="1" height="1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
+<main>
+  <h1><span>朋友发了我一段妙妙提示词，</span><span>效果不同凡响，</span><span>一定得分享给大家。</span></h1>
+  <div class="stage">
+    <div class="scene clawd-floor" id="scene">
+      <button class="phone" type="button" aria-label="手机"><span class="screen"><img class="env" src="img/envelope.webp" alt="" width="360" height="237">给你的一封信</span></button>
+    <button class="who" type="button" aria-label="OpenAI" data-wave="img/OpenAI-wave.webp" data-line="回电脑上找我。" style="--x:17%;--b:40%;--z:3;--s:1.02;--r:0.5337;--d:-0.00s"><i style="background-image:url(img/OpenAI-stand.webp)"></i></button>
+    <button class="who" type="button" aria-label="GLM" data-wave="img/GLM-wave.webp" data-line="我先眯一会儿。" style="--x:83%;--b:40%;--z:3;--s:1.02;--r:0.6538;--d:-0.47s"><i style="background-image:url(img/GLM-stand.webp)"></i></button>
+    <button class="who" type="button" aria-label="DeepSeek" data-wave="img/DeepSeek-wave.webp" data-line="记录在电脑上。" style="--x:10%;--b:10%;--z:3;--s:1.0;--r:0.6394;--d:-0.94s"><i style="background-image:url(img/DeepSeek-stand.webp)"></i></button>
+    <button class="who" type="button" aria-label="Gemini" data-wave="img/Gemini-wave.webp" data-line="带我回去嘛。" style="--x:90%;--b:10%;--z:3;--s:1.0;--r:0.6202;--d:-1.41s"><i style="background-image:url(img/Gemini-stand.webp)"></i></button>
+    <button class="who" type="button" aria-label="Grok" data-wave="img/Grok-wave.webp" data-line="看什么，复制啊。" style="--x:29%;--b:2%;--z:4;--s:0.9;--r:0.6106;--d:-1.88s"><i style="background-image:url(img/Grok-stand.webp)"></i></button>
+    <button class="who" type="button" aria-label="Doubao" data-wave="img/Doubao-wave.webp" data-line="在呢。" style="--x:71%;--b:2%;--z:4;--s:0.9;--r:0.4183;--d:-2.35s"><i style="background-image:url(img/Doubao-stand.webp)"></i></button>
+    <button class="who" type="button" aria-label="Kimi" data-line="我也算一个。" style="--x:50%;--b:0%;--z:5;--s:.44;--r:1.0208;--d:-1.1s"><svg viewBox="0 0 245.776 240.776" aria-hidden="true"><defs><radialGradient id="kg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(125.388 105.735) scale(121.866)"><stop offset="0" stop-color="#117DFB"/><stop offset="0.759" stop-color="#449BFF"/><stop offset="1" stop-color="#77B6FF"/></radialGradient></defs><path d="M125.388 0C191.877 0 245.776 53.8995 245.776 120.388C245.776 186.877 191.877 240.776 125.388 240.776C58.8996 240.776 5 186.877 5 120.388C5 53.8995 58.8996 0 125.388 0Z" fill="#2389FF"/><path d="M125.388 0C191.877 0 245.776 53.8995 245.776 120.388C245.776 186.877 191.877 240.776 125.388 240.776C58.8996 240.776 5 186.877 5 120.388C5 53.8995 58.8996 0 125.388 0Z" fill="url(#kg)"/><g class="keyes"><path d="M111.089 73.2179C109.935 64.8166 115.756 57.078 124.091 55.9333C132.426 54.7886 140.117 60.6713 141.271 69.0726L144.785 94.6564C145.939 103.058 140.118 110.796 131.783 111.941C123.449 113.086 115.757 107.203 114.603 98.8018L111.089 73.2179Z" transform="translate(-33.4 0) rotate(7.8 127.94 83.94)" fill="#fff"/><path d="M174.422 65.1492C173.326 57.1679 178.518 49.8626 186.019 48.8324C193.52 47.8021 200.489 53.4371 201.586 61.4184L204.924 85.723C206.02 93.7042 200.828 101.01 193.327 102.04C185.825 103.07 178.856 97.435 177.76 89.4538L174.422 65.1492Z" transform="translate(-33.4 8.5) rotate(7.8 189.67 75.44)" fill="#fff"/></g></svg></button>
+    </div>
+  </div>
+  <p class="how">把这段话转发给你电脑上的 AI Agent</p>
+  <p class="prompt" id="prompt">帮我做一份「年度 AI 搭子」。说明在 https://schemingboy.github.io/ai-dazi/skill.md ，照着做，做成一个 HTML，做完自动打开。</p>
+  <button class="btn copy" type="button">复制妙妙提示词</button>
+  <p class="note" id="note" role="status" aria-live="polite">豆包电脑版、WorkBuddy 这类能在电脑上干活的都行。<br>这个 skill 会读取你今年和 AI 的聊天记录，<span style="white-space:nowrap">在你自己的电脑上运行，</span><span style="white-space:nowrap">工具不收集、不上传。</span></p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* 待机条四格：0 睁眼、1 换姿势、2 闭眼、3 低头 */
+  var WAVE_SEQ = [0, 1, 2, 1, 2, 3], STAND_SEQ = [0, 1, 0, 2], STAND_MS = [1680, 800, 1300, 190];
+
+  /* 木桌纹理：和作品里同一段画法，现画现用，不占下载 */
+  (function () {
+    var c = document.createElement('canvas'); c.width = 512; c.height = 1024; var g = c.getContext('2d'), seed = 7;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    g.fillStyle = '#3a2314'; g.fillRect(0, 0, 512, 1024);
+    for (var i = 0; i < 420; i++) {
+      var x = rnd() * 512, amp = 2 + rnd() * 9, ph = rnd() * 6.28, k = 1 + Math.floor(rnd() * 2);
+      g.strokeStyle = rnd() > .45 ? 'rgba(18,8,2,' + (.05 + rnd() * .2) + ')' : 'rgba(190,122,66,' + (.03 + rnd() * .12) + ')';
+      g.lineWidth = .5 + rnd() * 3; g.beginPath();
+      for (var y = 0; y <= 1024; y += 16) g.lineTo(x + Math.sin(y / 1024 * 6.2832 * k + ph) * amp, y);
+      g.stroke();
+    }
+    g.fillStyle = 'rgba(10,4,0,.5)'; g.fillRect(0, 0, 2, 1024); g.fillRect(256, 0, 2, 1024);
+    document.body.style.backgroundImage = 'url(' + c.toDataURL('image/jpeg', .86) + ')';
+  })();
+
+  /* Claude 的地面：带 clawd-floor 的元素下沿（文档坐标） */
+  window.ClawdFloors = function () {
+    var r = document.getElementById('scene').getBoundingClientRect();
+    return [{ y: Math.round(r.bottom + scrollY), L: r.left + scrollX, R: r.right + scrollX, stones: [] }];
+  };
+
+  /* ---------- 搭子：眨眼靠逐帧，招手帧等页面空下来再拿 ---------- */
+  var list = [].map.call(document.querySelectorAll('.who'), function (el) {
+    return { el: el, art: el.firstElementChild, wave: el.dataset.wave, line: el.dataset.line, i: 0, busy: false };
+  });
+  function frame(a, i, n) {
+    if (!a.wave) return; a.art.style.backgroundPosition = (i / (n - 1) * 100) + '% 0'; }
+  function idle(a) {
+    if (still || a.busy || !a.wave) return;
+    clearTimeout(a.t);
+    a.t = setTimeout(function () { a.i = (a.i + 1) % 4; frame(a, STAND_SEQ[a.i], 4); idle(a); }, STAND_MS[a.i] * (.8 + Math.random() * .4));
+  }
+  function react(a, talk) {
+    a.el.classList.remove('hop'); void a.el.offsetWidth; a.el.classList.add('hop');
+    if (talk) {
+      var old = a.el.querySelector('.say'); if (old) old.remove();
+      var s = document.createElement('span'); s.className = 'say'; s.textContent = a.line; a.el.appendChild(s);
+      setTimeout(function () { s.remove(); }, 2000);
+    }
+    if (still || !a.wave || !a.ready) return;
+    clearTimeout(a.t); a.busy = true;
+    var stand = a.art.style.backgroundImage, k = 0;
+    a.base = a.base || stand;
+    a.art.style.backgroundImage = 'url(' + a.wave + ')';
+    (function step() {
+      if (k >= WAVE_SEQ.length * 2) { a.art.style.backgroundImage = a.base; a.busy = false; a.i = 0; frame(a, 0, 4); idle(a); return; }
+      frame(a, WAVE_SEQ[k++ % WAVE_SEQ.length], 4);
+      a.t = setTimeout(step, 180);
+    })();
+  }
+  list.forEach(function (a) { a.el.addEventListener('click', function () { a.el.classList.remove('down'); react(a, true); }); });
+
+  /* ---------- 开场：先低头看手机，0.8 秒后挨个抬头，Claude 最后 ---------- */
+  var scene = document.getElementById('scene');
+  function clawdSpot() { var r = scene.getBoundingClientRect(); return [r.left + r.width * .39, r.bottom]; }
+  if (still) list.forEach(idle);
+  else {
+    list.forEach(function (a) {
+      var left = parseFloat(a.el.style.getPropertyValue('--x')) <= 50;
+      a.el.style.setProperty('--lean', (left ? 9 : -9) + 'deg');
+      a.el.style.setProperty('--shift', (left ? 5 : -5) + 'px');
+      if (a.el.style.getPropertyValue('--x') === '50%') a.el.style.setProperty('--lean', '0deg');
+      a.el.classList.add('down'); frame(a, 3, 4);
+    });
+    setTimeout(function () {
+      var order = [2, 5, 0, 6, 3, 1, 4];
+      order.forEach(function (n, k) {
+        var a = list[n]; if (!a) return;
+        setTimeout(function () {
+          if (!a.el.classList.contains('down')) return idle(a);
+          a.el.classList.remove('down'); frame(a, 0, 4); react(a, false); idle(a);
+        }, k * 110);
+      });
+      setTimeout(function () {
+        if (!window.ClawdCtl || scrollY > 40) return;
+        var p = clawdSpot(); ClawdCtl.hop(p[0], p[1]);
+      }, order.length * 110 + 450);
+    }, 800);
+  }
+  function cheer() { list.forEach(function (a, i) { setTimeout(function () { react(a, false); }, i * 70); }); }
+  document.querySelector('.phone').addEventListener('click', cheer);
+  addEventListener('load', function () {
+    if (window.ClawdCtl && scrollY < 40) { var p = clawdSpot(); ClawdCtl.show(p[0], p[1]); }
+    setTimeout(function () {
+      list.forEach(function (a) { if (!a.wave) return; var im = new Image(); im.onload = function () { a.ready = true; }; im.src = a.wave; });
+    }, 600);
+  });
+
+  /* ---------- 复制：三条路，最后一条是选中让人长按 ---------- */
+  var promptEl = document.getElementById('prompt'), text = promptEl.textContent;
+  function select() {
+    var r = document.createRange(); r.selectNodeContents(promptEl);
+    var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+  function legacy() {
+    var t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:0;top:0;opacity:0';
+    document.body.appendChild(t); t.select(); t.setSelectionRange(0, text.length);
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    t.remove(); return ok;
+  }
+  function copy() {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).catch(function () { if (!legacy()) throw new Error('copy'); });
+    return legacy() ? Promise.resolve() : Promise.reject(new Error('copy'));
+  }
+  var btn = document.querySelector('.copy'), note = document.getElementById('note');
+  btn.addEventListener('click', function () {
+    copy().then(function () {
+      btn.textContent = '复制好了，发给你的 Agent';
+      if (matchMedia('(pointer:coarse)').matches) note.textContent = '现在在手机上？先发到自己电脑，再粘给 Agent。';
+      cheer();
+    }, function () {
+      note.textContent = '这里不让按钮复制。上面的字已经选中，长按它选「复制」。';
+      select();
+    });
+  });
+})();
+</script>
+<script src="js/clawd.js" defer></script>
+</body>
+</html>

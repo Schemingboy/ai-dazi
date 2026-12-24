@@ -1,0 +1,2 @@
+# 不许 Git 改换行：zip 有校验值，setup.sh 必须是 LF，setup.ps1 要保留 BOM
+* -text
