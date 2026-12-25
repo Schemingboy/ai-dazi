@@ -275,6 +275,9 @@ h1 span{display:block;white-space:nowrap}
   var btn = document.querySelector('.copy'), note = document.getElementById('note');
   btn.addEventListener('click', function () {
     copy().then(function () {
+      if (window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({ path: 'copy-prompt', title: '复制妙妙提示词', event: true });
+      }
       btn.textContent = '复制好了，发给你的 Agent';
       if (matchMedia('(pointer:coarse)').matches) note.textContent = '现在在手机上？先发到自己电脑，再粘给 Agent。';
       cheer();
@@ -286,5 +289,6 @@ h1 span{display:block;white-space:nowrap}
 })();
 </script>
 <script src="js/clawd.js" defer></script>
+<script data-goatcounter="https://ai-dazi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
