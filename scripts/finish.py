@@ -4,7 +4,7 @@
       --no-open 只生成不打开；--count 词1 词2 查这些词在你的话里出现了几条。
 为什么：数字由脚本从 facts.json 和 messages.jsonl 填，agent 只写文字；
 页面里引的每句原话都要能在记录里查到，查不到就报错，防止编造。
-finish.mjs 是同一件事的 Node 实现。
+finish.js 是同一件事的 Node 实现。
 """
 import json
 import os

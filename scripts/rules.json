@@ -1,5 +1,5 @@
 {
- "_说明": "collect.py 和 collect.mjs 共用的清洗与识别规则。正则只用两种语言行为一致的写法：不用 \\w \\d \\b，后顾断言定长。替换串里 {1} 表示第 1 组。",
+ "_说明": "collect.py 和 collect.js 共用的清洗与识别规则。正则只用两种语言行为一致的写法：不用 \\w \\d \\b，后顾断言定长。替换串里 {1} 表示第 1 组。",
  "year": 2026,
  "strip_tags": [
   "ADDITIONAL_METADATA",

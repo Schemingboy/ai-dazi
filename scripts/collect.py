@@ -4,7 +4,7 @@
       可选 --out <目录>。环境变量 AIDAZI_HOME 可指定另一个家目录（测试用）。
 为什么这么做：几 GB 的记录不能直接给 agent 读。脚本在本机先剔掉非本人输入、
 遮掉密钥和个人信息、把数字算好，agent 只看整理后的材料。只用标准库，只读记录，不联网。
-collect.mjs 是同一件事的 Node 实现，两边输出须一致，规则在 rules.json。
+collect.js 是同一件事的 Node 实现，两边输出须一致，规则在 rules.json。
 """
 import bisect
 import calendar

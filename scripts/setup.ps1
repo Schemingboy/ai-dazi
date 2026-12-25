@@ -39,11 +39,11 @@ foreach ($c in @(@('python', ''), @('python3', ''), @('py', '-3'))) {
 }
 if (Get-Command node -ErrorAction SilentlyContinue) {
     $v = Get-VersionText 'node' ''
-    if ($v -match '^v(\d+)' -and [int]$Matches[1] -ge 18) { Show-Commands "Node $v" 'node' 'mjs'; exit 0 }
+    if ($v -match '^v(\d+)' -and [int]$Matches[1] -ge 18) { Show-Commands "Node $v" 'node' 'js'; exit 0 }
 }
 $Node = Join-Path $Runtime 'node.exe'
 if ((Test-Path $Node) -and (Get-VersionText $Node '') -eq $Version) {
-    Show-Commands "Node $Version（本文件夹里的便携版）" "& `"$Node`"" 'mjs'
+    Show-Commands "Node $Version（本文件夹里的便携版）" "& `"$Node`"" 'js'
     exit 0
 }
 
@@ -88,5 +88,5 @@ try {
 } catch { Write-Output "解压失败：$($_.Exception.Message)"; exit 1 }
 Remove-Item -Force $zip
 if ((Get-VersionText $Node '') -ne $Version) { Write-Output '下载的 Node 运行不起来，可能被安全软件拦了。'; exit 1 }
-Show-Commands "Node $Version（本文件夹里的便携版）" "& `"$Node`"" 'mjs'
+Show-Commands "Node $Version（本文件夹里的便携版）" "& `"$Node`"" 'js'
 exit 0

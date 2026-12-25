@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 用途：把 recap.json 和两封信填进空壳页面，检查无误后在浏览器里打开。
-// 用法：node finish.mjs <材料目录>        （不给目录就找当前目录下的 年度AI搭子-2026）
+// 用法：node finish.js <材料目录>        （不给目录就找当前目录下的 年度AI搭子-2026）
 //       --no-open 只生成不打开；--count 词1 词2 查这些词在你的话里出现了几条。
 // 为什么：finish.py 的 Node 实现。数字由脚本填，引用的原话要能在记录里查到。
 import fs from 'node:fs';

@@ -14,7 +14,7 @@ Windows：
 
 ```ps1
 $ProgressPreference = "SilentlyContinue"; Invoke-WebRequest https://schemingboy.github.io/ai-dazi/ai-dazi.zip -OutFile ai-dazi.zip -UseBasicParsing -TimeoutSec 120
-if ((Get-FileHash ai-dazi.zip -Algorithm SHA256).Hash -ne 'fb17d28cd18c8a69dd9daf53063bd0bcb3a9eef80b9dfee72e7b1100cd806241') { throw '校验不对，不要解压' }
+if ((Get-FileHash ai-dazi.zip -Algorithm SHA256).Hash -ne '68b70eaef4cc7318d79a83c235f1d3c8770af006197cde4bd9fbbd9c6bb96d1b') { throw '校验不对，不要解压' }
 Expand-Archive ai-dazi.zip -DestinationPath ai-dazi -Force
 ```
 
@@ -22,7 +22,7 @@ Mac、Linux：
 
 ```sh
 curl -fsSL --connect-timeout 15 -o ai-dazi.zip https://schemingboy.github.io/ai-dazi/ai-dazi.zip &&
-echo 'fb17d28cd18c8a69dd9daf53063bd0bcb3a9eef80b9dfee72e7b1100cd806241  ai-dazi.zip' | shasum -a 256 -c - &&
+echo '68b70eaef4cc7318d79a83c235f1d3c8770af006197cde4bd9fbbd9c6bb96d1b  ai-dazi.zip' | shasum -a 256 -c - &&
 unzip -oq ai-dazi.zip -d ai-dazi
 ```
 

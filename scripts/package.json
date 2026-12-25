@@ -1,0 +1,4 @@
+{
+  "_说明": "让 collect.js、finish.js 按 ES module 运行。小红书上传会过滤 .mjs，所以不用那个后缀。validate.js 是被读成文本再执行的，不受影响。",
+  "type": "module"
+}

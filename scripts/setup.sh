@@ -29,11 +29,11 @@ done
 if command -v node >/dev/null 2>&1; then
   v="$(node --version 2>/dev/null)"
   major="${v#v}"; major="${major%%.*}"
-  if [ -n "$major" ] && [ "$major" -ge 18 ] 2>/dev/null; then show "Node $v" node mjs; exit 0; fi
+  if [ -n "$major" ] && [ "$major" -ge 18 ] 2>/dev/null; then show "Node $v" node js; exit 0; fi
 fi
 NODE="$RUNTIME/node"
 if [ -x "$NODE" ] && [ "$("$NODE" --version 2>/dev/null)" = "$VERSION" ]; then
-  show "Node $VERSION（本文件夹里的便携版）" "\"$NODE\"" mjs
+  show "Node $VERSION（本文件夹里的便携版）" "\"$NODE\"" js
   exit 0
 fi
 
@@ -88,4 +88,4 @@ rmdir "$RUNTIME/$name/bin" "$RUNTIME/$name" 2>/dev/null
 rm -f "$pack"
 chmod +x "$NODE"
 if [ "$("$NODE" --version 2>/dev/null)" != "$VERSION" ]; then echo '下载的 Node 在这台电脑上运行不起来。'; exit 1; fi
-show "Node $VERSION（本文件夹里的便携版）" "\"$NODE\"" mjs
+show "Node $VERSION（本文件夹里的便携版）" "\"$NODE\"" js

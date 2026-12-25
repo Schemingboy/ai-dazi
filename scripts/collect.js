@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 用途：从本机各家 AI 工具的聊天记录里整理出「年度 AI 搭子」的材料。
-// 用法：node collect.mjs            （零参数；产物放当前目录的 年度AI搭子-2026/）
+// 用法：node collect.js            （零参数；产物放当前目录的 年度AI搭子-2026/）
 //       可选 --out <目录>。环境变量 AIDAZI_HOME 可指定另一个家目录（测试用）。
 // 为什么：这是 collect.py 的 Node 实现，给没有 Python 的电脑用。两边输出须一致，改一边就要改另一边。
 import fs from 'node:fs';
